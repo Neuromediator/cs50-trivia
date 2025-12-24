@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap"
+            rel="stylesheet"
+        />
+        <link href="styles.css" rel="stylesheet" />
+        <title>Trivia!</title>
+        <script>
+
+            // Run script once DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+            // When correct answer is clicked change color to green
+                let correct = document.querySelector('.correct');
+                correct.addEventListener('click', function() {
+                    correct.style.backgroundColor = 'green';
+                    document.querySelector('#feedback1').textContent = 'Correct!';
+                });
+                // When incorrect answer is clicked change color to red
+                let incorrects = document.querySelectorAll('.incorrect');
+                for (let i = 0; i < incorrects.length; i++) {
+                    incorrects[i].addEventListener('click', function() {
+                        incorrects[i].style.backgroundColor = 'red';
+                        document.querySelector('#feedback1').textContent = 'Incorrect. Try again!';
+                    });
+                }
+            // Check free response answer
+                document.querySelector('#check').addEventListener('click', function() {
+                    let input = document.querySelector('input');
+                    if (input.value === 'Michael Phelps') {
+                        input.style.backgroundColor = 'green';
+                        document.querySelector('#feedback2').textContent = 'Correct!';
+                    } else {
+                        input.style.backgroundColor = 'red';
+                        document.querySelector('#feedback2').textContent = 'Incorrect. Try again!';
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice</h2>
+                <hr />
+
+                <h3>Who finished the 2025 year as number one in women tennis WTA?</h3>
+
+                <button class="incorrect">A. Iga Swiatek</button>
+                <button class="correct">B. Aryna Sabalenka</button>
+                <button class="incorrect">C. Coco Gauff</button>
+                <button class="incorrect">D. Jessica Pegula</button>
+                <button class="incorrect">E. Ons Jabeur</button>
+
+                <p id="feedback1"></p>
+              
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr />
+                <h3>Who is the record holder for winning the most gold medals in a single Olympics?</h3>
+                <input type="text"></input>
+                <button id="check">Check Answer</button>
+
+                <p id="feedback2"></p>
+
+            </div>
+        </div>
+    </body>
+</html>
